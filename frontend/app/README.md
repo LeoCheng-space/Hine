@@ -32,3 +32,7 @@ python3.12 generate-email-casefold.py --check
 建置需要有效 HTTPS origin 格式的 `PUBLIC_ORIGIN`（僅用於產生同源 `/api/v1`、`/ws/v1` 執行期設定，不含密鑰）；輸出至 `dist/`。Typecheck 與測試不需服務端。瀏覽器產品操作需 HTTPS、同來源 API／WSS、Cookie、IndexedDB、WebSocket、Page Visibility 與 Web Locks；缺少契約要求的能力時不啟用聊天，沒有無鎖退路。正式支援驗收政策列於 B1；僅已實際測試的瀏覽器／版本可宣稱相容。沒有 PWA、原生應用或完整離線模式。
 
 Typecheck 不需服務端；Unicode 回歸／artifact 重生檢查另需 Python3.12 與其 Unicode15.0.0 標準資料，腳本會拒絕不同版本。`HINE_CASEFOLD_PYTHON` 可指向實際 Python3.12 interpreter。不要手動修改生成表或以狹窄字元例外掩蓋完整 canonical email 規則。
+
+## 公開官網（W10）
+
+`public/home.html`、`public/home.css` 與 `public/hine-logo.jpg` 隨 Web build 複製至 `dist/`，由既有 Caddy 靜態檔案服務提供 `/home.html`。官網不啟動 Session／WebSocket、不要求登入，也不修改既有 `/` 初始化導向或受保護路由。登入、註冊畫面提供回官網連結。下載區目前僅提供 Web 版本入口，無原生安裝檔；附件依部署環境 GCS 設定可用。根網址是否改為公開官網須由 PM、FA、FB、DO、QA 共同確認 REQ-21／DO-06 後另行切換。
