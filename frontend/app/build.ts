@@ -19,3 +19,8 @@ if (!template.includes('src="./src/index.tsx"')) throw new Error('Web HTML entry
 const css = result.outputs.filter(output => output.path.endsWith('.css')).map(output => `<link rel="stylesheet" href="/${basename(output.path)}">`).join('\n');
 await Bun.write(resolve(outdir, 'index.html'), template.replace('src="./src/index.tsx"', `src="/${basename(entry.path)}"`).replace('</head>', `${css}\n</head>`));
 await Bun.write(resolve(outdir, 'runtime-config.js'), runtimeConfig);
+
+// Public website assets share the same release bundle and strict CSP as the app.
+for (const name of ['home.html', 'home.css', 'hine-logo.jpg']) {
+  await Bun.write(resolve(outdir, name), Bun.file(resolve(directory, 'public', name)));
+}

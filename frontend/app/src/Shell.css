@@ -251,3 +251,6 @@ form > button.primary { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Public site return link on account screens. */
+.official-home-link { color: var(--brand-700); font-size: .85rem; font-weight: 600; padding: 10px; text-underline-offset: 3px; }
